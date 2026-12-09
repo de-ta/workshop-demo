@@ -1,9 +1,10 @@
 # Plan
 
-Tags: `[OPEN]` `[CONJECTURED]` `[REFUTED]` `[PROVED]`
+Tags: `[OPEN]` `[CONJECTURED]` `[CHECKED]` `[PROVED]` `[FORMALIZED]` `[REFUTED]`
+Note dependencies inline when useful, e.g., `(depends: L1)`.
 
 ## Goal
-See `scratch/intent.md`.
+See `spec/INTENT.md`.
 
 ## Hypotheses
-- [OPEN] Define problem in `scratch/intent.md` and verifier in `verifiers/`.
+- [OPEN] Run `/setup` to frame the problem in `spec/INTENT.md` (and optional checker/evaluator in `spec/`).

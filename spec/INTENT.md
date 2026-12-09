@@ -2,6 +2,6 @@
 
 ## Definitions
 
-## Claim
+## Target / Claim
 
 ## Conventions & Edge Cases

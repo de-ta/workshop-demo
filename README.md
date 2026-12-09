@@ -1,35 +1,37 @@
 # Math Research Harness
 
-A minimal file-based harness for mathematical research with coding agents (Claude Code and Codex CLI).
+A minimal file-based harness for mathematical research with coding agents.
 
-One workspace, one persistent ledger, three skills:
-- `/discover` — computational search and verifier-gated witnesses
-- `/prove` — natural-language proof drafting and verification
-- `/formalize` — Lean 4 formalization aligned with the stated theorem
+## Quickstart
+
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/de-ta/workshop-demo.git && cd workshop-demo
+   ```
+2. Launch your coding agent in the cloned directory.
+3. Describe your problem, then use the skills:
+   - `/setup`: set up the harness
+   - `/search-for`: search for witnesses, solutions, bounds, or patterns
+   - `/prove`: prove the results in natural language
+   - `/formalize`: formalize the results in Lean 4
 
 ## Structure
 
 ```text
 .
-├── CLAUDE.md                 # Operating rules
-├── AGENTS.md                 # Codex CLI pointer to CLAUDE.md
-├── PLAN.md                   # Hypotheses and status
+├── AGENTS.md                 # Operating rules (single source of truth)
+├── CLAUDE.md                 # Claude Code import (@AGENTS.md)
+├── PLAN.md                   # Hypotheses, dependencies, and status
 ├── JOURNAL.md                # Append-only run log
-├── MEMORY.md                 # Verified results and toolchain notes
-├── scratch/
-│   └── intent.md             # Problem statement, definitions, and quantifiers
-├── verifiers/                # Human-owned deterministic verifiers
-├── artifacts/                # Saved witnesses, proofs, and Lean files
+├── MEMORY.md                 # Verified results, dead ends, and toolchain notes
+├── spec/                     # Frozen after /setup (human-approved)
+│   ├── INTENT.md             # Problem/target, definitions, and quantifiers
+│   └── README.md             # Optional eval.py / check.py locking instructions
+├── scratch/                  # Disposable search/check scripts
+├── artifacts/                # Saved witnesses, solutions, proofs, and Lean files
 └── .claude/skills/
-    ├── discover/SKILL.md
+    ├── setup/SKILL.md
+    ├── search-for/SKILL.md
     ├── prove/SKILL.md
     └── formalize/SKILL.md
 ```
-
-## Usage
-
-1. Write the exact problem statement and definitions in `scratch/intent.md`.
-2. Add a deterministic verifier in `verifiers/` (e.g., `verifiers/verify.py`) and lock it read-only:
-   - macOS / Linux: `chmod 444 verifiers/verify.py`
-   - Windows: `attrib +R verifiers\verify.py`
-3. Start `claude` or `codex` in this directory and invoke `/discover`, `/prove`, or `/formalize`.

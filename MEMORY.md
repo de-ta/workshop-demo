@@ -1,8 +1,11 @@
 # Memory
 
-Verified facts, witnesses, proved lemmas, and toolchain notes only.
+Verified facts, witnesses, proved lemmas, dead ends, and toolchain notes only.
+Record verification tier (`[CHECKED]`, `[PROVED]`, `[FORMALIZED]`), exact scope, and artifact path on every result.
 
 ## Verified Results
+
+## Dead Ends & Obstructions
 
 ## Artifacts
 
